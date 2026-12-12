@@ -35,6 +35,7 @@ module.exports = {
     countries: 'الدول',
     governorates: 'المحافظات',
   },
+  theme: 'تبديل الوضع الليلي',
   menu: 'القائمة',
   logout: 'تسجيل الخروج',
   welcome: 'أهلاً',

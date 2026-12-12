@@ -1,0 +1,11 @@
+<section class="card border border-base-300 bg-base-100">
+  <div class="card-body flex-row items-center gap-4">
+    <div class="grid size-16 shrink-0 place-items-center rounded-full bg-primary text-2xl font-bold text-primary-content" aria-hidden="true">
+      <%= profile.name.charAt(0).toUpperCase() %>
+    </div>
+    <div class="min-w-0">
+      <h2 class="truncate text-xl font-bold"><%= profile.name %></h2>
+      <p class="truncate opacity-60"><bdi>@<%= profile.username %></bdi></p>
+    </div>
+  </div>
+</section>

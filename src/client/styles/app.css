@@ -1,6 +1,18 @@
 @import 'tailwindcss';
 @source '../../views';
 
+/* `dark:` follows the chosen theme, or the device setting when nothing is chosen */
+@custom-variant dark {
+  &:where([data-theme='crm-dark'], [data-theme='crm-dark'] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme]) *) {
+      @slot;
+    }
+  }
+}
+
 @plugin 'daisyui' {
   themes: false;
 }
@@ -21,6 +33,32 @@
   --color-error-content: #ffffff;
   --color-neutral: #0f766e;
   --color-neutral-content: #ffffff;
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.75rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin 'daisyui/theme' {
+  name: 'crm-dark';
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: #1b2430;
+  --color-base-200: #111821;
+  --color-base-300: #2d3947;
+  --color-base-content: #e5e7eb;
+  --color-primary: #2dd4bf;
+  --color-primary-content: #042f2e;
+  --color-success: #4ade80;
+  --color-success-content: #052e16;
+  --color-error: #f87171;
+  --color-error-content: #450a0a;
+  --color-neutral: #2dd4bf;
+  --color-neutral-content: #042f2e;
   --radius-selector: 0.5rem;
   --radius-field: 0.5rem;
   --radius-box: 0.75rem;
