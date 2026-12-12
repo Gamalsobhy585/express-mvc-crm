@@ -1,0 +1,8 @@
+const { Router } = require('express');
+
+const router = Router();
+
+router.use(require('./auth'));
+router.use(require('./web'));
+
+module.exports = router;

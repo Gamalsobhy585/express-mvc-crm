@@ -1,0 +1,10 @@
+<header class="topbar">
+  <h1><%= title %></h1>
+  <div class="topbar-user">
+    <span><%= user.name %></span>
+    <form method="post" action="/logout">
+      <%- include('csrf') %>
+      <button class="button button-secondary" type="submit"><%= t.logout %></button>
+    </form>
+  </div>
+</header>

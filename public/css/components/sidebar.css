@@ -1,0 +1,11 @@
+.sidebar { width: 240px; background: var(--surface); border-inline-end: 1px solid var(--border); padding: 20px 12px; }
+.sidebar .brand { padding: 0 12px 20px; }
+.sidebar nav { display: grid; gap: 4px; }
+.sidebar-item { color: var(--text); text-decoration: none; padding: 10px 12px; border-radius: 8px; }
+.sidebar-item:hover { background: var(--bg); }
+.sidebar-item.is-active { background: var(--primary); color: #fff; }
+
+@media (max-width: 700px) {
+  .sidebar { width: 100%; }
+  .sidebar nav { display: flex; flex-wrap: wrap; }
+}

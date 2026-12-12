@@ -1,0 +1,10 @@
+<%- include('../components/head', { title: t.login.title, styles: ['login', 'alert', 'input', 'button'] }) %>
+<main class="login-page">
+  <section class="login-card">
+    <%- include('../components/brand') %>
+    <p class="login-subtitle"><%= t.login.title %></p>
+    <%- include('../components/alert', { message: error }) %>
+    <%- include('../components/loginForm', { username }) %>
+  </section>
+</main>
+<%- include('../components/foot') %>

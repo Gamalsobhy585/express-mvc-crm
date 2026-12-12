@@ -1,0 +1,8 @@
+<aside class="sidebar">
+  <%- include('brand') %>
+  <nav>
+    <% navigation.forEach((item) => { %>
+      <%- include('sidebarItem', { item }) %>
+    <% }) %>
+  </nav>
+</aside>
