@@ -1,15 +1,15 @@
 const authService = require('../services/authService');
+const { renderLogin } = require('../views/renderers/login');
 const t = require('../lang/ar');
 
-const showLogin = (req, res) => res.render('pages/login', { error: null, username: '' });
+const showLogin = (req, res) => renderLogin(res);
 
 async function login(req, res, next) {
-  const username = String(req.body?.username || '').trim();
-  const password = String(req.body?.password || '');
-  const user = username && password ? await authService.attempt(username, password) : null;
+  const { username, password } = req.validated;
+  const user = await authService.attempt(username, password);
 
   if (!user) {
-    return res.status(401).render('pages/login', { error: t.login.failed, username });
+    return renderLogin(res, { error: t.login.failed, username, status: 401 });
   }
 
   // New session id after login (prevents session fixation)
