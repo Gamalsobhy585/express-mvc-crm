@@ -4,14 +4,14 @@
       <%- include('icon', { name: 'user' }) %>
       <%= t.profile.info %>
     </h2>
-    <dl class="grid gap-3">
+    <dl class="divide-y divide-base-300">
       <% [
         [t.profile.name, profile.name],
         [t.login.username, profile.username],
         [t.profile.email, profile.email],
         [t.profile.createdAt, profile.createdAt.toLocaleDateString('ar-EG', { dateStyle: 'long', timeZone: 'Africa/Cairo' })],
       ].forEach(([label, value]) => { %>
-        <div>
+        <div class="flex flex-wrap items-center justify-between gap-2 py-3">
           <dt class="text-sm opacity-60"><%= label %></dt>
           <dd class="font-medium"><%= value %></dd>
         </div>
