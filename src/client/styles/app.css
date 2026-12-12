@@ -27,6 +27,8 @@
   --color-base-content: #1f2937;
   --color-primary: #0f766e;
   --color-primary-content: #ffffff;
+  --color-warning: #b45309;
+  --color-warning-content: #ffffff;
   --color-success: #15803d;
   --color-success-content: #ffffff;
   --color-error: #b91c1c;
@@ -53,6 +55,8 @@
   --color-base-content: #e5e7eb;
   --color-primary: #2dd4bf;
   --color-primary-content: #042f2e;
+  --color-warning: #fbbf24;
+  --color-warning-content: #451a03;
   --color-success: #4ade80;
   --color-success-content: #052e16;
   --color-error: #f87171;

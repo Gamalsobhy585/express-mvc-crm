@@ -1,4 +1,5 @@
 const { rateLimit } = require('express-rate-limit');
+const { renderProfile } = require('../views/renderers/profile');
 const t = require('../lang/ar');
 
 module.exports = rateLimit({
@@ -6,5 +7,5 @@ module.exports = rateLimit({
   limit: 10,
   skipSuccessfulRequests: true,
   keyGenerator: (req) => req.session.user.id,
-  message: t.login.tooMany,
+  handler: (req, res) => renderProfile(req, res, { error: t.login.tooMany, status: 429 }),
 });
