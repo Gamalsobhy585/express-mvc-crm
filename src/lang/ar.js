@@ -40,6 +40,7 @@ module.exports = {
     governorates: 'المحافظات',
   },
   theme: 'تبديل الوضع الليلي',
+  showPassword: 'إظهار كلمة المرور',
   menu: 'القائمة',
   logout: 'تسجيل الخروج',
   welcome: 'أهلاً',
