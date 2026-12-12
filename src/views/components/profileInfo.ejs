@@ -1,0 +1,21 @@
+<section class="card border border-base-300 bg-base-100">
+  <div class="card-body">
+    <h2 class="card-title">
+      <%- include('icon', { name: 'user' }) %>
+      <%= t.profile.info %>
+    </h2>
+    <dl class="grid gap-3">
+      <% [
+        [t.profile.name, profile.name],
+        [t.login.username, profile.username],
+        [t.profile.email, profile.email],
+        [t.profile.createdAt, profile.createdAt.toLocaleDateString('ar-EG', { dateStyle: 'long', timeZone: 'Africa/Cairo' })],
+      ].forEach(([label, value]) => { %>
+        <div>
+          <dt class="text-sm opacity-60"><%= label %></dt>
+          <dd class="font-medium"><%= value %></dd>
+        </div>
+      <% }) %>
+    </dl>
+  </div>
+</section>

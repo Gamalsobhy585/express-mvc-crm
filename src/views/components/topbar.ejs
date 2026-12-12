@@ -3,7 +3,10 @@
     <%- include('icon', { name: 'menu' }) %>
   </label>
   <h1 class="flex-1 text-xl font-bold"><%= title %></h1>
-  <span class="hidden sm:inline"><%= user.name %></span>
+  <a class="profile-link btn btn-ghost" href="/profile" aria-label="<%= t.profile.title %>">
+    <%- include('icon', { name: 'user' }) %>
+    <span class="hidden sm:inline"><%= user.name %></span>
+  </a>
   <form method="post" action="/logout">
     <%- include('csrf') %>
     <button class="logout-button btn btn-outline btn-primary" type="submit">
