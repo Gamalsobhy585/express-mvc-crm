@@ -3,3 +3,4 @@ import './icons';
 import './theme';
 import './validation';
 import './passwordStrength';
+import './passwordToggle';

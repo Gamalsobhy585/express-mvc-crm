@@ -1,7 +1,13 @@
 <% const fieldError = errors[name] || ''; %>
-<label class="fieldset text-start">
-  <span class="fieldset-legend"><%= label %></span>
-  <input class="input w-full<%= fieldError ? ' input-error' : '' %>" type="<%= type %>" name="<%= name %>" value="<%= value %>"
-    autocomplete="<%= autocomplete %>" aria-describedby="<%= name %>-error" aria-invalid="<%= Boolean(fieldError) %>" required>
+<% const isPassword = type === 'password'; %>
+<div class="fieldset text-start">
+  <label class="fieldset-legend" for="<%= name %>"><%= label %></label>
+  <div class="relative">
+    <input class="input w-full<%= isPassword ? ' pe-12' : '' %><%= fieldError ? ' input-error' : '' %>" id="<%= name %>" type="<%= type %>" name="<%= name %>" value="<%= value %>"
+      autocomplete="<%= autocomplete %>" aria-describedby="<%= name %>-error" aria-invalid="<%= Boolean(fieldError) %>" required>
+    <% if (isPassword) { %>
+      <%- include('passwordToggle', { inputId: name }) %>
+    <% } %>
+  </div>
   <span class="field-error text-sm text-error" id="<%= name %>-error" data-error-for="<%= name %>"><%= fieldError %></span>
-</label>
+</div>
