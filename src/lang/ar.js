@@ -22,6 +22,14 @@ module.exports = {
     confirm: 'تأكيد كلمة المرور الجديدة',
     submit: 'حفظ',
     success: 'تم تغيير كلمة المرور',
+    strength: 'قوة كلمة المرور',
+    levels: { weak: 'ضعيفة', medium: 'متوسطة', strong: 'قوية', veryStrong: 'قوية جداً' },
+    rules: {
+      tooShort: '8 أحرف على الأقل',
+      noUppercase: 'حرف إنجليزي كبير (A-Z)',
+      noNumber: 'رقم واحد على الأقل',
+      noSymbol: 'رمز مثل ! @ # $ % ^ & *',
+    },
     wrongCurrent: 'كلمة المرور الحالية غير صحيحة',
   },
   nav: {

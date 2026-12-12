@@ -1,19 +1,21 @@
 import { messages } from './messages.mjs';
+import { passwordRules } from './passwordRules.mjs';
 import { z } from './zod.mjs';
 
-const MIN_LENGTH = 8;
 const MAX_BYTES = 72; // bcrypt ignores everything after 72 bytes
 
 // Run the cross-field checks even when another field is already invalid
 const always = () => true;
 
+const newPassword = passwordRules.reduce(
+  (schema, rule) => schema.refine(rule.test, messages[rule.key]),
+  z.string().refine((value) => new TextEncoder().encode(value).length <= MAX_BYTES, messages.tooLong),
+);
+
 export const changePasswordSchema = z
   .object({
     currentPassword: z.string().min(1, messages.currentRequired),
-    newPassword: z
-      .string()
-      .min(MIN_LENGTH, messages.tooShort)
-      .refine((value) => new TextEncoder().encode(value).length <= MAX_BYTES, messages.tooLong),
+    newPassword,
     confirmPassword: z.string().min(1, messages.confirmRequired),
   })
   .refine((data) => !data.confirmPassword || data.confirmPassword === data.newPassword, {
