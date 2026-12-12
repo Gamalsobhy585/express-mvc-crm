@@ -4,5 +4,6 @@ const router = Router();
 
 router.use(require('./auth'));
 router.use(require('./web'));
+router.use(require('./profile'));
 
 module.exports = router;

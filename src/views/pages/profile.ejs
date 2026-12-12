@@ -1,0 +1,6 @@
+<%- include('../layouts/appStart', { title }) %>
+<div class="grid max-w-4xl items-start gap-6 md:grid-cols-2">
+  <%- include('../components/profileInfo', { profile }) %>
+  <%- include('../components/passwordForm', { error, success }) %>
+</div>
+<%- include('../layouts/appEnd') %>
