@@ -1,0 +1,6 @@
+<form class="login-form grid gap-3" method="post" action="/login">
+  <%- include('csrf') %>
+  <%- include('input', { label: t.login.username, name: 'username', type: 'text', value: username, autocomplete: 'username' }) %>
+  <%- include('input', { label: t.login.password, name: 'password', type: 'password', value: '', autocomplete: 'current-password' }) %>
+  <button class="btn btn-primary mt-2" type="submit"><%= t.login.submit %></button>
+</form>
