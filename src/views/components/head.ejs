@@ -1,12 +1,10 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="crm">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><%= title %> | <%= t.brand %></title>
-  <link rel="stylesheet" href="/css/base.css">
-  <% styles.forEach((name) => { %>
-    <link rel="stylesheet" href="/css/components/<%= name %>.css">
-  <% }) %>
+  <link rel="stylesheet" href="/build/app.css">
+  <script type="module" src="/build/app.js"></script>
 </head>
-<body>
+<body class="min-h-screen bg-base-200">

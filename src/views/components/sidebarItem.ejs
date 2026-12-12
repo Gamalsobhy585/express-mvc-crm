@@ -1,4 +1,7 @@
-<a class="sidebar-item<%= currentPath === item.path ? ' is-active' : '' %>" href="<%= item.path %>"
-  <% if (currentPath === item.path) { %>aria-current="page"<% } %>>
-  <%= t.nav[item.key] %>
-</a>
+<li>
+  <a class="sidebar-item py-3<%= currentPath === item.path ? ' menu-active' : '' %>" href="<%= item.path %>"
+    <% if (currentPath === item.path) { %>aria-current="page"<% } %>>
+    <%- include('icon', { name: item.icon }) %>
+    <%= t.nav[item.key] %>
+  </a>
+</li>

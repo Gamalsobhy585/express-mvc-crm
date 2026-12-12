@@ -4,8 +4,9 @@
   "description": "",
   "main": "src/server.js",
   "scripts": {
+    "build": "vite build",
+    "dev": "vite build && concurrently -k \"vite build --watch\" \"nodemon --watch src --ignore src/client src/server.js\"",
     "start": "node src/server.js",
-    "dev": "nodemon src/server.js",
     "db:create": "sequelize-cli db:create",
     "db:migrate": "sequelize-cli db:migrate",
     "db:rollback": "sequelize-cli db:migrate:undo",
@@ -26,11 +27,17 @@
     "express-rate-limit": "^8.7.6",
     "express-session": "^1.19.0",
     "helmet": "^9.0.0",
+    "lucide": "^1.91.0",
     "mysql2": "^3.26.6",
     "sequelize": "^6.37.8"
   },
   "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "concurrently": "^10.1.0",
+    "daisyui": "^5.8.3",
     "nodemon": "^3.1.14",
-    "sequelize-cli": "^6.6.5"
+    "sequelize-cli": "^6.6.5",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.2"
   }
 }

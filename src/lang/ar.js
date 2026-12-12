@@ -15,6 +15,7 @@ module.exports = {
     countries: 'الدول',
     governorates: 'المحافظات',
   },
+  menu: 'القائمة',
   logout: 'تسجيل الخروج',
   welcome: 'أهلاً',
   comingSoon: 'هذه الصفحة قيد الإنشاء',
