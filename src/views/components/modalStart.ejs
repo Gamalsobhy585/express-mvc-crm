@@ -1,0 +1,4 @@
+<%# data-modal-autoopen reopens the popup when the server returns errors %>
+<dialog id="<%= id %>" class="modal" aria-labelledby="<%= id %>-title" <% if (Object.keys(errors).length) { %>data-modal-autoopen<% } %>>
+  <div class="modal-box text-start">
+    <h2 class="mb-2 text-lg font-bold" id="<%= id %>-title"><%= title %></h2>

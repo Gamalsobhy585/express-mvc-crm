@@ -1,4 +1,7 @@
 export const messages = {
+  nameRequired: 'أدخل الاسم',
+  nameTooLong: 'الاسم طويل جداً',
+  countryRequired: 'اختر الدولة',
   usernameRequired: 'أدخل اسم المستخدم',
   usernameTooLong: 'اسم المستخدم طويل جداً',
   passwordRequired: 'أدخل كلمة المرور',

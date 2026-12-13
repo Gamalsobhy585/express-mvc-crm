@@ -1,0 +1,11 @@
+<div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+  <div class="grow">
+    <% if (success) { %>
+      <div class="alert alert-success alert-soft" role="status"><%= success %></div>
+    <% } %>
+  </div>
+  <button type="button" class="btn btn-primary" data-modal-open="<%= modalId %>">
+    <%- include('icon', { name: 'plus' }) %>
+    <%= label %>
+  </button>
+</div>

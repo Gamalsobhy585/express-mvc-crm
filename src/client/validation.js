@@ -1,12 +1,20 @@
 import { changePasswordSchema } from '../shared/validation/changePasswordSchema.mjs';
+import { countrySchema } from '../shared/validation/countrySchema.mjs';
+import { governorateSchema } from '../shared/validation/governorateSchema.mjs';
 import { loginSchema } from '../shared/validation/loginSchema.mjs';
 import { validate } from '../shared/validation/validate.mjs';
 
-const schemas = { login: loginSchema, changePassword: changePasswordSchema };
+const schemas = {
+  login: loginSchema,
+  changePassword: changePasswordSchema,
+  country: countrySchema,
+  governorate: governorateSchema,
+};
 
 function showError(form, name, message = '') {
   const input = form.elements[name];
-  input.classList.toggle('input-error', Boolean(message));
+  const errorClass = input.tagName === 'SELECT' ? 'select-error' : 'input-error';
+  input.classList.toggle(errorClass, Boolean(message));
   input.setAttribute('aria-invalid', String(Boolean(message)));
   form.querySelector(`[data-error-for="${name}"]`).textContent = message;
 }
@@ -32,5 +40,11 @@ document.querySelectorAll('form[data-validate]').forEach((form) => {
   });
 
   // After the first try, update the messages while the user types
-  form.addEventListener('input', () => submitted && check(form));
+  form.addEventListener('input', (event) => {
+    if (submitted) return check(form);
+    // Clear an error sent by the server once the user edits that field
+    const { name } = event.target;
+    if (form.querySelector(`[data-error-for="${name}"]`)) showError(form, name);
+    return undefined;
+  });
 });

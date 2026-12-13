@@ -8,7 +8,7 @@ const router = Router();
 router.get('/', requireAuth, pageController.home);
 
 navigation
-  .filter((item) => item.key !== 'home')
+  .filter((item) => ['customers', 'discounts'].includes(item.key)) // not built yet
   .forEach((item) => router.get(item.path, requireAuth, pageController.placeholder(item.key)));
 
 module.exports = router;
