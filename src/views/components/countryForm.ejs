@@ -1,0 +1,5 @@
+<form method="post" action="/countries" data-validate="country">
+  <%- include('csrf') %>
+  <%- include('input', { label: t.crud.name, name: 'name', type: 'text', value: old.name || '', autocomplete: 'off' }) %>
+  <%- include('modalButtons') %>
+</form>

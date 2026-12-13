@@ -1,0 +1,6 @@
+<form method="post" action="/governorates" data-validate="governorate">
+  <%- include('csrf') %>
+  <%- include('input', { label: t.crud.name, name: 'name', type: 'text', value: old.name || '', autocomplete: 'off' }) %>
+  <%- include('select', { label: t.crud.country, name: 'countryId', options: countries, selected: old.countryId || '', placeholder: t.crud.chooseCountry }) %>
+  <%- include('modalButtons') %>
+</form>

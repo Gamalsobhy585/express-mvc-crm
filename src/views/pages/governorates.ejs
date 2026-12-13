@@ -1,0 +1,10 @@
+<%- include('../layouts/appStart', { title }) %>
+<%- include('../components/pageActions', { success, modalId: 'governorate-modal', label: t.crud.addGovernorate }) %>
+<%- include('../components/dataTable', {
+  headers: [t.crud.name, t.crud.country, t.crud.createdAt],
+  rows: governorates.map((item) => [item.name, item.country.name, item.createdAt.toLocaleDateString('ar-EG', { dateStyle: 'medium', timeZone: 'Africa/Cairo' })]),
+}) %>
+<%- include('../components/modalStart', { id: 'governorate-modal', title: t.crud.addGovernorate, errors }) %>
+<%- include('../components/governorateForm', { errors, old, countries }) %>
+<%- include('../components/modalEnd') %>
+<%- include('../layouts/appEnd') %>

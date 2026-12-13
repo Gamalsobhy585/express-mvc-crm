@@ -1,0 +1,12 @@
+<% const fieldError = errors[name] || ''; %>
+<div class="fieldset text-start">
+  <label class="fieldset-legend" for="<%= name %>"><%= label %></label>
+  <select class="select w-full<%= fieldError ? ' select-error' : '' %>" id="<%= name %>" name="<%= name %>"
+    aria-describedby="<%= name %>-error" aria-invalid="<%= Boolean(fieldError) %>" required>
+    <option value=""><%= placeholder %></option>
+    <% options.forEach((option) => { %>
+      <option value="<%= option.id %>" <% if (option.id === selected) { %>selected<% } %>><%= option.name %></option>
+    <% }) %>
+  </select>
+  <span class="field-error text-sm text-error" id="<%= name %>-error" data-error-for="<%= name %>"><%= fieldError %></span>
+</div>

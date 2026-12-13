@@ -1,0 +1,10 @@
+<%- include('../layouts/appStart', { title }) %>
+<%- include('../components/pageActions', { success, modalId: 'country-modal', label: t.crud.addCountry }) %>
+<%- include('../components/dataTable', {
+  headers: [t.crud.name, t.crud.createdAt],
+  rows: countries.map((country) => [country.name, country.createdAt.toLocaleDateString('ar-EG', { dateStyle: 'medium', timeZone: 'Africa/Cairo' })]),
+}) %>
+<%- include('../components/modalStart', { id: 'country-modal', title: t.crud.addCountry, errors }) %>
+<%- include('../components/countryForm', { errors, old }) %>
+<%- include('../components/modalEnd') %>
+<%- include('../layouts/appEnd') %>
