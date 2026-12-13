@@ -1,6 +1,7 @@
 const { Governorate } = require('../models');
+const { paginate } = require('../utils/paginate');
 
-const list = () => Governorate.findAll({ include: 'country', order: [['name', 'ASC']] });
+const listPage = (page) => paginate(Governorate, page, { include: 'country' });
 const create = ({ name, countryId }) => Governorate.create({ name, countryId });
 
-module.exports = { list, create };
+module.exports = { listPage, create };

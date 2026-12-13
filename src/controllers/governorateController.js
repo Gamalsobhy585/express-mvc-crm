@@ -4,7 +4,8 @@ const { renderGovernorates } = require('../views/renderers/governorates');
 const { flash, takeFlash } = require('../utils/flash');
 const t = require('../lang/ar');
 
-const index = (req, res) => renderGovernorates(res, { success: takeFlash(req) });
+const index = (req, res) =>
+  renderGovernorates(res, { success: takeFlash(req), page: req.query.page });
 
 async function store(req, res) {
   const fail = (errors) => renderGovernorates(res, { errors, old: req.validated, status: 422 });

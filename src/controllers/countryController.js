@@ -3,7 +3,8 @@ const { renderCountries } = require('../views/renderers/countries');
 const { flash, takeFlash } = require('../utils/flash');
 const t = require('../lang/ar');
 
-const index = (req, res) => renderCountries(res, { success: takeFlash(req) });
+const index = (req, res) =>
+  renderCountries(res, { success: takeFlash(req), page: req.query.page });
 
 async function store(req, res) {
   try {

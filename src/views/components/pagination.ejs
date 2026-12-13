@@ -1,0 +1,22 @@
+<% if (totalPages > 1) { %>
+  <% const pages = Array.from({ length: totalPages }, (_, i) => i + 1)
+       .filter((n) => n === 1 || n === totalPages || Math.abs(n - page) <= 2); %>
+  <nav class="mt-4 flex flex-wrap items-center justify-between gap-3" aria-label="<%= t.pagination.label %>">
+    <span class="text-sm opacity-60"><%= t.pagination.total %>: <%= total %></span>
+    <div class="join">
+      <% if (page > 1) { %>
+        <a class="join-item btn btn-sm" href="?page=<%= page - 1 %>" rel="prev"><%= t.pagination.previous %></a>
+      <% } %>
+      <% pages.forEach((n, i) => { %>
+        <% if (i && n - pages[i - 1] > 1) { %>
+          <span class="join-item btn btn-sm btn-disabled">…</span>
+        <% } %>
+        <a class="join-item btn btn-sm<%= n === page ? ' btn-primary' : '' %>" href="?page=<%= n %>"
+          <% if (n === page) { %>aria-current="page"<% } %>><%= n %></a>
+      <% }) %>
+      <% if (page < totalPages) { %>
+        <a class="join-item btn btn-sm" href="?page=<%= page + 1 %>" rel="next"><%= t.pagination.next %></a>
+      <% } %>
+    </div>
+  </nav>
+<% } %>

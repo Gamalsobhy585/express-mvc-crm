@@ -47,6 +47,12 @@ module.exports = {
     countryMissing: 'الدولة غير موجودة',
     empty: 'لا توجد بيانات',
   },
+  pagination: {
+    label: 'التنقل بين الصفحات',
+    previous: 'السابق',
+    next: 'التالي',
+    total: 'الإجمالي',
+  },
   nav: {
     home: 'الرئيسية',
     customers: 'العملاء',

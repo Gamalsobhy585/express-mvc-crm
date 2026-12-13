@@ -1,6 +1,7 @@
 <%- include('../layouts/appStart', { title }) %>
 <%- include('../components/pageActions', { success, modalId: 'country-modal', label: t.crud.addCountry }) %>
 <%- include('../components/dataTable', {
+  pagination,
   headers: [t.crud.name, t.crud.createdAt],
   rows: countries.map((country) => [country.name, country.createdAt.toLocaleDateString('ar-EG', { dateStyle: 'medium', timeZone: 'Africa/Cairo' })]),
 }) %>

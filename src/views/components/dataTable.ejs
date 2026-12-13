@@ -11,7 +11,7 @@
     <tbody>
       <% rows.forEach((row, index) => { %>
         <tr>
-          <th><%= index + 1 %></th>
+          <th><%= pagination.offset + index + 1 %></th>
           <% row.forEach((cell) => { %>
             <td><%= cell %></td>
           <% }) %>
@@ -23,3 +23,4 @@
     </tbody>
   </table>
 </div>
+<%- include('pagination', pagination) %>
