@@ -1,6 +1,8 @@
 <%- include('../components/head', { title }) %>
 <div class="drawer lg:drawer-open">
   <input id="sidebar-toggle" type="checkbox" class="drawer-toggle">
-  <div class="drawer-content min-w-0">
+  <div class="drawer-content flex h-dvh min-w-0 flex-col">
     <%- include('../components/topbar', { title }) %>
-    <main class="mx-auto w-full max-w-5xl p-4 md:p-8">
+    <div class="min-h-0 flex-1 overflow-y-auto">
+    <%# fill: the page is exactly one screen high (used by table pages) %>
+    <main class="mx-auto flex w-full max-w-5xl flex-col p-4 md:p-8<%= locals.fill ? ' h-full' : '' %>">

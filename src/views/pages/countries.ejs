@@ -1,4 +1,4 @@
-<%- include('../layouts/appStart', { title }) %>
+<%- include('../layouts/appStart', { title, fill: true }) %>
 <%- include('../components/pageActions', { success, modalId: 'country-modal', label: t.crud.addCountry }) %>
 <%- include('../components/dataTable', {
   pagination,

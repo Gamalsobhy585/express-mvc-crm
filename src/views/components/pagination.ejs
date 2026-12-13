@@ -4,8 +4,11 @@
   <nav class="mt-4 flex flex-wrap items-center justify-between gap-3" aria-label="<%= t.pagination.label %>">
     <span class="text-sm opacity-60"><%= t.pagination.total %>: <%= total %></span>
     <div class="join">
+      <%# Previous and next are always drawn, so the page numbers do not shift %>
       <% if (page > 1) { %>
         <a class="join-item btn btn-sm" href="?page=<%= page - 1 %>" rel="prev"><%= t.pagination.previous %></a>
+      <% } else { %>
+        <span class="join-item btn btn-sm btn-disabled" aria-disabled="true"><%= t.pagination.previous %></span>
       <% } %>
       <% pages.forEach((n, i) => { %>
         <% if (i && n - pages[i - 1] > 1) { %>
@@ -16,6 +19,8 @@
       <% }) %>
       <% if (page < totalPages) { %>
         <a class="join-item btn btn-sm" href="?page=<%= page + 1 %>" rel="next"><%= t.pagination.next %></a>
+      <% } else { %>
+        <span class="join-item btn btn-sm btn-disabled" aria-disabled="true"><%= t.pagination.next %></span>
       <% } %>
     </div>
   </nav>
