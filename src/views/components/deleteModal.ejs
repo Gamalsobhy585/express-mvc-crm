@@ -1,0 +1,14 @@
+<%# One popup for all delete buttons: JavaScript sets the form address and the name %>
+<dialog id="delete-modal" class="modal" aria-labelledby="delete-modal-title">
+  <div class="modal-box text-start">
+    <h2 class="text-lg font-bold" id="delete-modal-title"><%= t.customer.deleteTitle %></h2>
+    <p class="py-3"><%= message %> <strong data-delete-label></strong></p>
+    <form method="post">
+      <%- include('csrf') %>
+      <div class="modal-action">
+        <button type="button" class="btn btn-ghost" data-modal-close><%= t.crud.cancel %></button>
+        <button type="submit" class="btn btn-error"><%= t.customer.delete %></button>
+      </div>
+    </form>
+  </div>
+</dialog>

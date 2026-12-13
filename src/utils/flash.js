@@ -1,11 +1,11 @@
-// A message shown once, on the next page
-const flash = (req, message) => {
-  req.session.success = message;
+// Messages shown once, on the next page
+const flash = (req, message, type = 'success') => {
+  req.session[type] = message;
 };
 
-const takeFlash = (req) => {
-  const message = req.session.success || null;
-  delete req.session.success;
+const takeFlash = (req, type = 'success') => {
+  const message = req.session[type] || null;
+  delete req.session[type];
   return message;
 };
 

@@ -28,6 +28,7 @@
     "express-session": "^1.19.0",
     "helmet": "^9.0.0",
     "lucide": "^1.91.0",
+    "multer": "^2.5.0",
     "mysql2": "^3.26.6",
     "sequelize": "^6.37.8",
     "zod": "^4.6.7"

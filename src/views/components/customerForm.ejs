@@ -1,0 +1,33 @@
+<form class="card border border-base-300 bg-base-100" method="post" enctype="multipart/form-data" data-validate="customer"
+  action="<%= customer ? `/customers/${customer.id}` : '/customers' %>">
+  <div class="card-body">
+    <%- include('csrf') %>
+    <div class="grid gap-x-6 md:grid-cols-2">
+      <%- include('input', { label: t.customer.name, name: 'name', type: 'text', value: old.name || '', autocomplete: 'off' }) %>
+      <%- include('input', { label: t.customer.phone, name: 'phone', type: 'tel', value: old.phone || '', autocomplete: 'off' }) %>
+      <%- include('select', { label: t.customer.country, name: 'countryId', options: countries, selected: old.countryId || '', placeholder: t.crud.chooseCountry }) %>
+      <%- include('select', { label: t.customer.governorate, name: 'governorateId', options: governorates, selected: old.governorateId || '', placeholder: t.customer.chooseGovernorate, dependsOn: 'countryId' }) %>
+      <div class="md:col-span-2">
+        <%- include('input', { label: t.customer.address, name: 'address', type: 'text', value: old.address || '', autocomplete: 'off' }) %>
+      </div>
+      <%- include('input', { label: t.customer.identifierNumber, name: 'identifierNumber', type: 'text', value: old.identifierNumber || '', autocomplete: 'off' }) %>
+      <div class="hidden md:block"></div>
+      <%- include('input', { label: t.customer.identifierBeginDate, name: 'identifierBeginDate', type: 'date', value: old.identifierBeginDate || '', autocomplete: 'off' }) %>
+      <%- include('input', { label: t.customer.identifierExpireDate, name: 'identifierExpireDate', type: 'date', value: old.identifierExpireDate || '', autocomplete: 'off' }) %>
+      <%# The file stays last, so the other fields arrive even when it is rejected %>
+      <div class="md:col-span-2">
+        <%- include('fileInput', { label: t.customer.image, name: 'image' }) %>
+        <% if (customer && customer.image) { %>
+          <div class="flex items-center gap-3">
+            <img class="size-16 rounded-box object-cover" src="/uploads/customers/<%= customer.image %>" alt="">
+            <span class="text-sm opacity-60"><%= t.customer.keepImage %></span>
+          </div>
+        <% } %>
+      </div>
+    </div>
+    <div class="card-actions mt-4 justify-end">
+      <a class="btn btn-ghost" href="<%= customer ? `/customers/${customer.id}` : '/customers' %>"><%= t.crud.cancel %></a>
+      <button type="submit" class="btn btn-primary"><%= t.crud.save %></button>
+    </div>
+  </div>
+</form>

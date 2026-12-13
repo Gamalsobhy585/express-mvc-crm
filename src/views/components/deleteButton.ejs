@@ -1,0 +1,5 @@
+<button type="button" class="btn btn-ghost btn-sm text-error<%= compact ? ' btn-square' : '' %>" data-delete-url="<%= url %>"
+  data-delete-name="<%= name %>" title="<%= t.customer.delete %>" aria-label="<%= t.customer.delete %>">
+  <%- include('icon', { name: 'trash-2' }) %>
+  <% if (!compact) { %><%= t.customer.delete %><% } %>
+</button>

@@ -7,6 +7,7 @@
         <% headers.forEach((header) => { %>
           <th><%= header %></th>
         <% }) %>
+        <% if (locals.actions) { %><th><%= t.customer.actions %></th><% } %>
       </tr>
     </thead>
     <tbody>
@@ -16,10 +17,11 @@
           <% row.forEach((cell) => { %>
             <td><%= cell %></td>
           <% }) %>
+          <% if (locals.actions) { %><td><%- include('rowActions', actions[index]) %></td><% } %>
         </tr>
       <% }) %>
       <% if (!rows.length) { %>
-        <tr><td class="text-center opacity-60" colspan="<%= headers.length + 1 %>"><%= t.crud.empty %></td></tr>
+        <tr><td class="text-center opacity-60" colspan="<%= headers.length + (locals.actions ? 2 : 1) %>"><%= t.crud.empty %></td></tr>
       <% } %>
     </tbody>
   </table>

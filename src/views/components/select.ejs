@@ -2,10 +2,11 @@
 <div class="fieldset text-start">
   <label class="fieldset-legend" for="<%= name %>"><%= label %></label>
   <select class="select w-full<%= fieldError ? ' select-error' : '' %>" id="<%= name %>" name="<%= name %>"
+    <% if (locals.dependsOn) { %>data-depends-on="<%= locals.dependsOn %>"<% } %>
     aria-describedby="<%= name %>-error" aria-invalid="<%= Boolean(fieldError) %>" required>
     <option value=""><%= placeholder %></option>
     <% options.forEach((option) => { %>
-      <option value="<%= option.id %>" <% if (option.id === selected) { %>selected<% } %>><%= option.name %></option>
+      <option value="<%= option.id %>" <% if (locals.dependsOn) { %>data-parent="<%= option[locals.dependsOn] %>"<% } %> <% if (option.id === selected) { %>selected<% } %>><%= option.name %></option>
     <% }) %>
   </select>
   <span class="field-error text-sm text-error" id="<%= name %>-error" data-error-for="<%= name %>"><%= fieldError %></span>

@@ -5,3 +5,5 @@ import './validation';
 import './passwordStrength';
 import './passwordToggle';
 import './modal';
+import './deleteModal';
+import './dependentSelect';

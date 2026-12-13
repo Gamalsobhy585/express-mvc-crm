@@ -1,0 +1,19 @@
+<%- include('../../layouts/appStart', { title, fill: true }) %>
+<div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+  <div class="grow">
+    <% if (success) { %><div class="alert alert-success alert-soft" role="status"><%= success %></div><% } %>
+    <%- include('../../components/alert', { message: error }) %>
+  </div>
+  <a class="btn btn-primary" href="/customers/create">
+    <%- include('../../components/icon', { name: 'plus' }) %>
+    <%= t.customer.add %>
+  </a>
+</div>
+<%- include('../../components/dataTable', {
+  pagination,
+  headers: [t.customer.name, t.customer.phone, t.customer.governorate, t.customer.identifierNumber],
+  rows: customers.map((c) => [c.name, c.phone, c.governorate.name, c.identifierNumber]),
+  actions: customers.map((c) => ({ base: '/customers', id: c.id, name: c.name })),
+}) %>
+<%- include('../../components/deleteModal', { message: t.customer.deleteConfirm }) %>
+<%- include('../../layouts/appEnd') %>
