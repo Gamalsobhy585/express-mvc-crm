@@ -1,0 +1,7 @@
+<% const fieldError = errors[name] || ''; %>
+<div class="fieldset text-start">
+  <label class="fieldset-legend" for="<%= name %>"><%= label %></label>
+  <input class="file-input w-full<%= fieldError ? ' file-input-error' : '' %>" id="<%= name %>" type="file" name="<%= name %>"
+    accept="image/jpeg,image/png,image/webp" aria-describedby="<%= name %>-error">
+  <span class="field-error text-sm text-error" id="<%= name %>-error" data-error-for="<%= name %>"><%= fieldError %></span>
+</div>

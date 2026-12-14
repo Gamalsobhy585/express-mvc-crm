@@ -6,6 +6,8 @@ const sessionMiddleware = require('./config/session');
 const viewData = require('./middlewares/viewData');
 const theme = require('./middlewares/theme');
 const csrf = require('./middlewares/csrf');
+const customerImageUpload = require('./middlewares/customerImageUpload');
+const { requireAuth } = require('./middlewares/auth');
 const routes = require('./routes');
 const { notFound, serverError } = require('./middlewares/errors');
 
@@ -29,6 +31,8 @@ app.use(express.urlencoded({ extended: false }));
 app.use(sessionMiddleware);
 app.use(viewData);
 app.use(theme);
+// Multipart bodies must be read before the CSRF check, which needs the _csrf field
+app.post(['/customers', '/customers/:id'], requireAuth, customerImageUpload);
 app.use(csrf);
 app.use(routes);
 app.use(notFound);

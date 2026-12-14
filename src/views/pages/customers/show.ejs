@@ -1,0 +1,41 @@
+<%- include('../../layouts/appStart', { title }) %>
+<% const formatDate = (value) => new Date(value).toLocaleDateString('ar-EG', { dateStyle: 'long', timeZone: 'UTC' }); %>
+<% if (success) { %><div class="alert alert-success alert-soft mb-4" role="status"><%= success %></div><% } %>
+<div class="mb-4 flex flex-wrap justify-end gap-2">
+  <a class="btn btn-ghost btn-sm" href="/customers"><%= t.customer.back %></a>
+  <a class="btn btn-primary btn-sm" href="/customers/<%= customer.id %>/edit">
+    <%- include('../../components/icon', { name: 'pencil' }) %>
+    <%= t.customer.edit %>
+  </a>
+  <%- include('../../components/deleteButton', { url: `/customers/${customer.id}/delete`, name: customer.name, compact: false }) %>
+</div>
+<section class="card border border-base-300 bg-base-100">
+  <div class="card-body">
+    <div class="flex items-center gap-4">
+      <% if (customer.image) { %>
+        <img class="size-24 rounded-box object-cover" src="/uploads/customers/<%= customer.image %>" alt="<%= customer.name %>">
+      <% } else { %>
+        <div class="grid size-24 shrink-0 place-items-center rounded-box bg-primary text-3xl font-bold text-primary-content" aria-hidden="true"><%= customer.name.charAt(0) %></div>
+      <% } %>
+      <h2 class="text-xl font-bold"><%= customer.name %></h2>
+    </div>
+    <dl class="divide-y divide-base-300">
+      <% [
+        [t.customer.phone, customer.phone],
+        [t.customer.address, customer.address],
+        [t.customer.country, customer.country.name],
+        [t.customer.governorate, customer.governorate.name],
+        [t.customer.identifierNumber, customer.identifierNumber],
+        [t.customer.identifierBeginDate, formatDate(customer.identifierBeginDate)],
+        [t.customer.identifierExpireDate, formatDate(customer.identifierExpireDate)],
+      ].forEach(([label, value]) => { %>
+        <div class="flex flex-wrap justify-between gap-2 py-3">
+          <dt class="opacity-60"><%= label %></dt>
+          <dd class="font-medium"><%= value %></dd>
+        </div>
+      <% }) %>
+    </dl>
+  </div>
+</section>
+<%- include('../../components/deleteModal', { message: t.customer.deleteConfirm }) %>
+<%- include('../../layouts/appEnd') %>

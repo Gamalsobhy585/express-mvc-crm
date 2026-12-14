@@ -1,6 +1,7 @@
+<% const active = currentPath === item.path || (item.path !== '/' && currentPath.startsWith(item.path + '/')); %>
 <li>
-  <a class="sidebar-item py-3<%= currentPath === item.path ? ' menu-active' : '' %>" href="<%= item.path %>"
-    <% if (currentPath === item.path) { %>aria-current="page"<% } %>>
+  <a class="sidebar-item py-3<%= active ? ' menu-active' : '' %>" href="<%= item.path %>"
+    <% if (active) { %>aria-current="page"<% } %>>
     <%- include('icon', { name: item.icon }) %>
     <%= t.nav[item.key] %>
   </a>

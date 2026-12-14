@@ -1,0 +1,9 @@
+<div class="flex gap-1">
+  <a class="btn btn-ghost btn-sm btn-square" href="<%= base %>/<%= id %>" title="<%= t.customer.show %>" aria-label="<%= t.customer.show %>">
+    <%- include('icon', { name: 'eye' }) %>
+  </a>
+  <a class="btn btn-ghost btn-sm btn-square" href="<%= base %>/<%= id %>/edit" title="<%= t.customer.edit %>" aria-label="<%= t.customer.edit %>">
+    <%- include('icon', { name: 'pencil' }) %>
+  </a>
+  <%- include('deleteButton', { url: `${base}/${id}/delete`, name, compact: true }) %>
+</div>
